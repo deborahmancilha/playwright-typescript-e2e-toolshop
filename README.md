@@ -9,9 +9,44 @@ Projeto de automação de testes web de ponta a ponta (E2E) com **Playwright** e
 
 ## Status do projeto
 
-`██░░░░░░░░` **WIP - em desenvolvimento (primeira suíte em progresso)**
+`████░░░░░░` **WIP - em desenvolvimento (CT01 com falha aberta; CT02 concluído)**
 
-O ambiente está configurado com Playwright e TypeScript, incluindo projetos para Chromium, Firefox e WebKit. A primeira suíte oficial, `tests/busca-produto.spec.ts`, implementa buscas com três conjuntos de dados e verifica o nome do produto nos resultados e após abrir seus detalhes. Os demais cenários do MVP seguem em evolução.
+> **Bugs encontrados — há 1 bug aberto na aplicação em teste.** A busca pelo nome completo de um produto existente não retorna resultados. A última execução da suíte está **reprovada**, com 9 testes aprovados e 3 falhas referentes ao mesmo bug nos três navegadores. Consulte o [registro de bugs encontrados](#bugs-encontrados).
+
+O ambiente está configurado com Playwright e TypeScript, incluindo projetos para Chromium, Firefox e WebKit. A suíte `tests/busca-produto.spec.ts` implementa buscas com três conjuntos de dados e verifica o nome do produto nos resultados e após abrir seus detalhes. A suíte `tests/filtro-categoria.spec.ts` cobre o filtro pela categoria Hammer. Os cenários CT03 a CT05 seguem planejados.
+
+O CT01 está implementado, mas sua aprovação depende da resolução da falha na busca pelo nome completo descrita abaixo. Aprovações anteriores não encerram essa falha: o teste podia validar a listagem inicial, e uma execução posterior usou um termo parcial em substituição ao original.
+
+Validação atual em 10/12/2026 com `npx playwright test`: **9 testes aprovados e 3 falhas em 35,6 segundos**. A busca pelo nome completo falhou em Chromium, Firefox e WebKit por ausência do produto nos resultados; os outros dois cenários de busca e o CT02 passaram nos três navegadores. A checagem de tipos com `npx tsc --noEmit` passou. A suíte completa permanece reprovada.
+
+## Bugs encontrados
+
+| ID | Bug | Cenário afetado | Navegadores | Status |
+| --- | --- | --- | --- | --- |
+| BUG-001 | Busca pelo nome completo não encontra produto existente | CT01 | Chromium, Firefox e WebKit | Aberto |
+
+### BUG-001 — Busca pelo nome completo não encontra produto existente
+
+**Identificado em:** 10/12/2026. **Status:** aberto, sem correção verificada. O identificador BUG-001 é um registro local neste README.
+
+Passos para reproduzir manualmente:
+
+1. Acessar a página inicial do Toolshop e aguardar a listagem de produtos.
+2. Preencher o campo Search com `Claw Hammer with Shock Reduction Grip`.
+3. Clicar no botão Search.
+4. Conferir os resultados exibidos.
+
+Em 10/12/2026, a requisição de busca com `q: "Claw Hammer with Shock Reduction Grip"` retornou HTTP 200 com `total: 0`, embora o produto estivesse na listagem inicial. Com `q: "Claw Hammer"`, a API retornou três produtos, incluindo o esperado. A busca parcial não comprova o funcionamento da busca pelo nome completo.
+
+O teste também podia validar o produto na listagem inicial antes de a busca terminar. A suíte agora aguarda o carregamento inicial, a conclusão da resposta da busca correspondente ao termo e o título “Searched for” antes de validar os resultados. O cenário mantém o termo original `Claw Hammer with Shock Reduction Grip` e exige que o produto apareça nos resultados, antes de abrir seus detalhes. Ele permanece ativo, sem `skip`, `fixme` ou marcação de falha esperada.
+
+Para reproduzir o problema isoladamente nos três navegadores:
+
+```bash
+npx playwright test tests/busca-produto.spec.ts --grep "ao pesquisar por Claw Hammer with Shock Reduction Grip"
+```
+
+**Resultado esperado:** exibir “Claw Hammer with Shock Reduction Grip” nos resultados da busca pelo nome completo. **Resultado observado na investigação:** nenhum produto encontrado. A falha deve ser reportada pelo teste enquanto esse comportamento persistir; a aplicação Toolshop não foi alterada.
 
 ## Aplicação em teste
 
@@ -31,8 +66,8 @@ O MVP contempla cinco cenários:
 
 | ID | Cenário | Resultado esperado | Status |
 | --- | --- | --- | --- |
-| CT01 | Buscar um produto | Exibir produtos correspondentes ao termo pesquisado. |  Em progresso     |
-| CT02 | Filtrar produtos por categoria | Exibir produtos pertencentes à categoria selecionada. | Planejado |
+| CT01 | Buscar um produto | Exibir produtos correspondentes ao termo pesquisado. | Implementado; falha aberta na busca pelo nome completo |
+| CT02 | Filtrar produtos por categoria | Exibir produtos pertencentes à categoria selecionada. | Concluído |
 | CT03 | Abrir detalhes de um produto | Exibir a página de detalhes do produto selecionado. | Planejado |
 | CT04 | Adicionar produto ao carrinho | Incluir o produto selecionado no carrinho de compras. | Planejado |
 | CT05 | Validar produto, quantidade e preço no carrinho | Exibir o produto adicionado, a quantidade selecionada e o preço correspondente. | Planejado |
@@ -49,6 +84,7 @@ playwright-typescript-e2e-toolshop/
     settings.json
   tests/
     busca-produto.spec.ts
+    filtro-categoria.spec.ts
   .gitignore
   package.json
   package-lock.json
@@ -146,7 +182,13 @@ Para executar essa suíte somente no Chromium:
 npx playwright test tests/busca-produto.spec.ts --project=chromium
 ```
 
-Atualmente, a suíte disponível é `tests/busca-produto.spec.ts`. Novos cenários serão adicionados conforme a evolução do MVP.
+Para executar especificamente o filtro por categoria nos três navegadores:
+
+```bash
+npx playwright test tests/filtro-categoria.spec.ts
+```
+
+O CT02 seleciona a categoria **Hammer**, verifica que ela está marcada, que **Claw Hammer** e **Sledgehammer** aparecem e que **Combination Pliers**, presente antes do filtro, deixa de aparecer. Também verifica que todos os nomes da listagem filtrada contêm “hammer”, sem fixar a quantidade ou a ordem dos produtos. Essa verificação depende da nomenclatura atual do catálogo e não consulta a categoria de cada item pela API.
 
 ### UI Mode
 

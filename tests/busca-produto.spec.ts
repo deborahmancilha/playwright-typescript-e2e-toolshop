@@ -21,13 +21,28 @@ for (const cenario of cenariosDeBusca) {
 
     await page.goto('/');
 
+    // Aguarda a listagem inicial para não interagir durante sua montagem.
+    await expect(page.locator('[data-test="product-name"]').first()).toBeVisible();
+
     await page
       .locator('[data-test="search-query"]')
       .fill(cenario.termo);
 
+    const respostaDaBusca = page.waitForResponse(response =>
+      new URL(response.url()).pathname === '/products/search' &&
+      response.request().postDataJSON()?.q === cenario.termo
+    );
+
     await page
       .locator('[data-test="search-submit"]')
       .click();
+
+    const resposta = await respostaDaBusca;
+    await resposta.finished();
+    await expect(page.getByRole('heading', {
+      name: `Searched for: ${cenario.termo}`,
+      exact: true
+    })).toBeVisible();
 
     const produto = page
       .locator('[data-test="product-name"]')
