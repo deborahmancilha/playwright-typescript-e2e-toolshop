@@ -4,11 +4,11 @@
 [![TypeScript 7.0.2](https://img.shields.io/badge/TypeScript-7.0.2-3178C6)](tsconfig.json)
 [![GitHub Actions](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml)
 
-Automação da descoberta de produtos e da inclusão no carrinho do [Toolshop](https://practicesoftwaretesting.com/), aplicação demonstrativa de comércio eletrônico. O projeto combina testes de interface em três navegadores, investigação de falhas e documentação dos riscos encontrados durante a evolução de um MVP de compra.
+Automação da descoberta de produtos, inclusão e conferência do carrinho do [Toolshop](https://practicesoftwaretesting.com/), aplicação demonstrativa de comércio eletrônico. O projeto combina testes de interface em três navegadores, investigação de falhas e documentação dos riscos encontrados durante a evolução de um MVP de compra.
 
 **O foco de qualidade está na confiança do resultado:** validar o conteúdo após a busca, comparar os dados entre listagem e detalhes e manter falhas visíveis enquanto houver comportamentos sem resolução.
 
-> **Estado registrado da qualidade:** 1 bug aberto e 3 ocorrências em investigação. A execução completa após o CT04, em 13/12/2026, terminou com **13 aprovações e 5 falhas**, em 66,3 segundos. O CT01 tem falha na busca pelo nome completo; o CT03 tem falha de imagem no WebKit; o CT04 recebeu uma mensagem de produto inválido no WebKit. Uma falha pontual anterior do CT04 no Firefox também permanece registrada. O badge acima acompanha o workflow remoto e pode refletir outra execução. Consulte [bugs e investigação](#bugs-e-investigacao) e [relatórios e evidências](#relatorios-e-evidencias).
+> **Estado registrado da qualidade:** os cinco cenários do MVP estão implementados, com 1 bug aberto e 3 ocorrências em investigação. A execução completa após o CT05, em 13/12/2026, terminou com **17 aprovações e 4 falhas**, em 82,7 segundos. CT04 e CT05 passaram nos três navegadores; persistem a falha da busca pelo nome completo (CT01) e a falha de imagem no WebKit (CT03). As ocorrências anteriores do CT04 continuam registradas, sem causa esclarecida. O badge acima acompanha o workflow remoto e pode refletir outra execução. Consulte [bugs e investigação](#bugs-e-investigacao) e [relatórios e evidências](#relatorios-e-evidencias).
 
 [Indicadores](#indicadores-do-projeto) · [Cobertura](#cobertura-funcional) · [Arquitetura](#arquitetura-da-automacao) · [Execução](#execucao-dos-testes) · [Autora](#sobre-a-autora)
 
@@ -16,6 +16,7 @@ Automação da descoberta de produtos e da inclusão no carrinho do [Toolshop](h
 
 - **Sincronização com a busca real:** o teste correlaciona a resposta de `/products/search` com o termo enviado, aguarda sua conclusão e verifica o título da busca antes de conferir o produto. Essa sequência reduz o risco de validar um item que já estava na listagem inicial.
 - **Validação de consistência entre páginas:** o CT03 captura nome, preço e destino do card e os compara com a página de detalhes, sem fixar o preço ou o identificador do produto.
+- **Conferência de valores:** o CT05 usa uma quantidade maior que 1 e calcula o total em centavos inteiros, a partir do preço do catálogo, para conferir quantidade, preço unitário, subtotal e total do carrinho.
 - **Inclusão com confirmação do resultado:** o CT04 verifica a mensagem de sucesso, o contador e a presença do produto no carrinho, em contexto isolado e sem depender da busca ou do teste de detalhes.
 - **Verificação funcional do filtro:** o CT02 confere a categoria marcada, a presença de martelos e a remoção de um produto de outra categoria, sem depender da quantidade ou da ordem do catálogo.
 - **Investigação além do timeout:** os registros distinguem a resposta vazia da busca de uma imagem AVIF com HTTP 200 e largura natural zero no WebKit. Cada ocorrência recebe uma classificação compatível com as evidências disponíveis.
@@ -25,20 +26,20 @@ Automação da descoberta de produtos e da inclusão no carrinho do [Toolshop](h
 
 | Indicador | Valor verificado | Origem e interpretação |
 | --- | --- | --- |
-| Testes únicos | **6** | 3 buscas parametrizadas, 1 filtro, 1 teste de detalhes e 1 inclusão no carrinho em [tests/](tests/) |
-| Funcionalidades com automação | **4** | Busca, filtro por categoria, detalhes de produto e inclusão no carrinho |
-| Cenários do MVP implementados | **4 de 5** | CT01 a CT04; implementação não significa aprovação |
+| Testes únicos | **7** | 3 buscas parametrizadas, 1 filtro, 1 teste de detalhes, 1 inclusão e 1 conferência do carrinho em [tests/](tests/) |
+| Funcionalidades com automação | **5** | Busca, filtro por categoria, detalhes de produto, inclusão e conferência do carrinho |
+| Cenários do MVP implementados | **5 de 5** | CT01 a CT05; implementação não significa aprovação ou encerramento das ocorrências abertas |
 | Projetos de navegador | **3** | Chromium, Firefox e WebKit em [playwright.config.ts](playwright.config.ts) |
-| Combinações por execução completa | **18** | 6 testes × 3 navegadores, antes de eventuais retries |
+| Combinações por execução completa | **21** | 7 testes × 3 navegadores, antes de eventuais retries |
 | Bug de aplicação registrado | **1** | BUG-001, aberto conforme investigação documentada |
 | Ocorrências sem causa definida | **3** | INV-001, imagem; INV-002, ausência de item no carrinho; INV-003, produto inválido ao adicionar. Fora da contagem de bugs confirmados |
-| Resultado completo documentado | **13 aprovações / 5 falhas** | Registro de 13/12/2026; 3 falhas associadas ao BUG-001, 1 à INV-001 e 1 à INV-003 |
+| Resultado completo documentado | **17 aprovações / 4 falhas** | Registro de 13/12/2026; 3 falhas associadas ao BUG-001 e 1 à INV-001. CT04 e CT05 aprovados nessa execução |
 
-O inventário atual contém 6 testes únicos em 4 arquivos, executados nos 3 projetos de navegador. Não há medição de cobertura de código ou percentual de cobertura de regras de negócio.
+O inventário atual contém 7 testes únicos em 5 arquivos, executados nos 3 projetos de navegador. Não há medição de cobertura de código ou percentual de cobertura de regras de negócio.
 
 ## Objetivo e escopo
 
-Validar a descoberta de produtos e a inclusão no carrinho, preparando a evolução para a conferência dos valores e o restante do fluxo de compra. O MVP prevê busca, filtro por categoria, detalhes, adição ao carrinho e conferência de produto, quantidade e preço.
+Validar a descoberta de produtos, a inclusão no carrinho e a conferência de produto, quantidade e valores, preparando a evolução para o restante do fluxo de compra. O MVP prevê busca, filtro por categoria, detalhes, adição ao carrinho e conferência de produto, quantidade e preço.
 
 A cobertura atual usa a interface pública do Toolshop com dados do catálogo disponível. Cadastro, login, checkout e testes dedicados de API são evoluções futuras. A observação da resposta de busca apoia a sincronização e a investigação; não constitui uma suíte independente de testes de API.
 
@@ -49,14 +50,18 @@ A cobertura atual usa a interface pública do Toolshop com dados do catálogo di
 | CT01 | [Buscar produto](tests/busca-produto.spec.ts) | Termos `Cutters`, `Claw Hammer with Shock Reduction Grip` e `Combination Pliers`; nome nos resultados e nos detalhes | Implementado; BUG-001 aberto para o nome completo nos três navegadores |
 | CT02 | [Filtrar por categoria](tests/filtro-categoria.spec.ts) | Hammer marcada; Claw Hammer e Sledgehammer presentes; Combination Pliers ausente; listagem não vazia e nomes contendo “hammer” | Aprovado nos três navegadores no registro de 13/12/2026 |
 | CT03 | [Abrir detalhes](tests/detalhes-produto.spec.ts) | Combination Pliers pela listagem; URL, nome e preço correspondentes ao card; imagem visível e carregada; botão Add to cart visível | Aprovado em Chromium e Firefox; INV-001 no WebKit |
-| CT04 | [Adicionar produto ao carrinho](tests/adicionar-carrinho.spec.ts) | Combination Pliers pela listagem; quantidade inicial 1; carrinho inicialmente ausente; mensagem de sucesso, contador 1 e produto presente no carrinho | Implementado; passou em Chromium e Firefox na suíte completa; falhou no WebKit (INV-003). INV-002 registra falha anterior no Firefox |
-| CT05 | Conferir carrinho | Produto, quantidade e preço | Planejado |
+| CT04 | [Adicionar produto ao carrinho](tests/adicionar-carrinho.spec.ts) | Combination Pliers pela listagem; quantidade inicial 1; carrinho inicialmente ausente; mensagem de sucesso, contador 1 e produto presente no carrinho | Aprovado nos três navegadores na execução após o CT05; INV-002 e INV-003 permanecem em investigação |
+| CT05 | [Conferir carrinho](tests/validar-carrinho.spec.ts) | Combination Pliers com 3 unidades; produto, quantidade, preço unitário, subtotal e total do carrinho calculados a partir do card | Aprovado nos três navegadores, na execução isolada e na suíte completa de 13/12/2026 |
 
 O CT04 inicia sem sessão compartilhada, seleciona Combination Pliers na listagem, confirma a quantidade inicial 1 nos detalhes e adiciona uma unidade. Em seguida, verifica a mensagem de sucesso e o contador e abre o carrinho para exigir exatamente o produto esperado. A conferência de quantidade e valores na linha do carrinho pertence ao CT05.
 
-**Validação do CT04 em 13/12/2026:** na suíte completa passou em Chromium e Firefox e falhou no WebKit por mensagem de produto inválido. Uma nova execução isolada do WebKit com trace passou em 8,6 segundos. A primeira execução do CT04 nos três navegadores teve uma falha de presença no Firefox; a execução isolada e as três repetições seguintes desse navegador passaram. Essas novas aprovações não esclarecem as causas das falhas anteriores, registradas em INV-002 e INV-003. O cenário permanece pendente de aprovação consistente nos três navegadores.
+**Histórico do CT04 em 13/12/2026, antes da implementação do CT05:** na suíte completa passou em Chromium e Firefox e falhou no WebKit por mensagem de produto inválido. Uma nova execução isolada do WebKit com trace passou em 8,6 segundos. A primeira execução do CT04 nos três navegadores teve uma falha de presença no Firefox; a execução isolada e as três repetições seguintes desse navegador passaram. Essas novas aprovações não esclarecem as causas das falhas anteriores, registradas em INV-002 e INV-003. Na execução completa após o CT05, o CT04 passou nos três navegadores. As ocorrências anteriores permanecem em investigação; a nova aprovação não demonstra sua resolução.
 
-**Limites da validação:** o CT02 infere a categoria pela nomenclatura dos produtos exibidos, sem consultar a categoria de cada item. O CT03 valida a consistência do preço entre páginas, sem verificar uma fonte comercial independente. Verificar o botão Add to cart não comprova a adição ao carrinho. No WebKit, a falha da imagem interrompe o CT03 antes da assertion do botão.
+**CT05:** adiciona 3 unidades de Combination Pliers em um contexto novo, sem depender do CT04. O preço esperado é capturado no card e conferido nos detalhes. O subtotal é calculado com multiplicação em centavos inteiros e comparado com o subtotal da linha e o total do carrinho; também são verificados o produto único, a quantidade e o preço unitário da linha. Não há preço ou identificador de produto fixado no teste.
+
+**Validação do CT05 em 13/12/2026:** três aprovações na execução isolada em 16,7 segundos e três aprovações na suíte completa, cobrindo Chromium, Firefox e WebKit, sem retries ou alterações nos critérios de aceitação. Os cinco cenários do MVP estão implementados; a aprovação global continua bloqueada pelas falhas abertas de CT01 e CT03.
+
+**Limites da validação:** o CT02 infere a categoria pela nomenclatura dos produtos exibidos, sem consultar a categoria de cada item. O CT03 valida a consistência do preço entre páginas, sem verificar uma fonte comercial independente. O CT05 verifica consistência com o preço do catálogo para um único produto, sem fonte comercial independente, descontos ou frete. Verificar o botão Add to cart no CT03 não comprova a adição ao carrinho. No WebKit, a falha da imagem interrompe o CT03 antes da assertion do botão.
 
 <a id="bugs-e-investigacao"></a>
 
@@ -158,6 +163,8 @@ npx playwright test tests/detalhes-produto.spec.ts --project=webkit
 
 **Verificação adicional:** o mesmo teste passou no Firefox em uma execução isolada com `--trace=retain-on-failure` (14,2 segundos) e em três repetições com o mesmo recurso (30,7 segundos), sem alteração de expectativa ou timeout. As execuções aprovadas não retiveram traces de falha. A primeira execução terminou com duas aprovações e uma falha em 32,8 segundos; o texto do erro indicava uma lista vazia para `[data-test="product-title"]`.
 
+Na execução completa após o CT05, o CT04 também passou no Firefox. A causa da falha inicial permanece sem esclarecimento.
+
 **Teste relacionado:** [adicionar-carrinho.spec.ts](tests/adicionar-carrinho.spec.ts). Para investigar novas ocorrências:
 
 ```bash
@@ -186,13 +193,15 @@ O teste permanece ativo. Uma aprovação posterior não esclarece a causa da fal
 
 **Evidências:** o contexto local da falha no WebKit registra o texto do alerta. Uma execução isolada posterior, com `--trace=on`, passou em 8,6 segundos; o trace dessa aprovação mostrou consulta do produto com HTTP 200, criação do carrinho com HTTP 201, inclusão com HTTP 200 e leitura do carrinho com HTTP 200. Essa execução bem-sucedida não explica a rejeição anterior.
 
+Na execução completa após o CT05, o CT04 também passou no WebKit. A ocorrência permanece registrada até que sua causa seja esclarecida.
+
 **Teste relacionado:** [adicionar-carrinho.spec.ts](tests/adicionar-carrinho.spec.ts). Para coletar evidência de novas ocorrências:
 
 ```bash
 npx playwright test tests/adicionar-carrinho.spec.ts --project=webkit --trace=on
 ```
 
-O trace adicional foi salvo localmente em `test-results/ct04-investigacao/`, com reporter de terminal para preservar o relatório HTML da suíte completa. Nenhum identificador de produto foi trocado e nenhuma assertion foi removida. Investigar a requisição e a resposta da inclusão se a rejeição reaparecer, antes de atribuir a causa à aplicação, aos dados ou à automação.
+Naquela investigação, o trace adicional foi salvo localmente em `test-results/ct04-investigacao/`, com reporter de terminal para preservar o relatório HTML da suíte completa. Artefatos locais são temporários e podem ser substituídos pelas próximas execuções. Nenhum identificador de produto foi trocado e nenhuma assertion foi removida. Investigar a requisição e a resposta da inclusão se a rejeição reaparecer, antes de atribuir a causa à aplicação, aos dados ou à automação.
 
 </details>
 
@@ -217,7 +226,7 @@ O `package.json` declara faixas de versões e o lockfile registra as versões in
 
 ## Arquitetura da automação
 
-A suíte usa Playwright Test diretamente em quatro arquivos de especificação. Os dados parametrizados ficam no teste de busca; os cenários de filtro, detalhes e inclusão no carrinho são independentes e iniciam na página inicial.
+A suíte usa Playwright Test diretamente em cinco arquivos de especificação. Os dados parametrizados ficam no teste de busca; os cenários de filtro, detalhes, inclusão e conferência do carrinho são independentes e iniciam na página inicial.
 
 ```mermaid
 flowchart TD
@@ -249,9 +258,9 @@ A estrutura atual mantém os fluxos explícitos em uma suíte pequena. A extraç
 
 **Sincronização e assertions.** A suíte utiliza autoespera dos locators e assertions com repetição automática. O CT01 aguarda a resposta correspondente ao termo, o CT02 observa a mudança da listagem e o CT03 usa `expect.poll` para verificar a imagem. Não há sleeps fixos nos specs. As validações incluem texto, presença, ausência, checkbox, URL e consistência de dados entre páginas.
 
-**Dados e dependências externas.** Os nomes de produtos e a categoria são dados estáticos no código. Preço e destino do card são capturados em execução no CT03. Não há seed, limpeza de dados, mocks ou controle do catálogo remoto. Mudanças no ambiente público podem exigir distinguir regressão funcional, alteração de dados e indisponibilidade externa.
+**Dados e dependências externas.** Os nomes de produtos e a categoria são dados estáticos no código. Preço e destino do card são capturados em execução no CT03; no CT05, o preço de referência vem do card e a quantidade esperada é fixada em 3 unidades. Não há seed, limpeza de dados, mocks ou controle do catálogo remoto. Mudanças no ambiente público podem exigir distinguir regressão funcional, alteração de dados e indisponibilidade externa.
 
-**Riscos ainda sem cobertura.** A inclusão no carrinho está automatizada; conferência de quantidade e preço no carrinho e conclusão do checkout continuam pendentes. Também não há suítes específicas de acessibilidade, desempenho, segurança ou API. O uso de roles nos locators não equivale a uma auditoria de acessibilidade.
+**Riscos ainda sem cobertura.** A inclusão e a conferência do carrinho estão automatizadas para um único produto. Alterações de quantidade dentro do carrinho, múltiplos produtos, descontos, persistência após recarga e conclusão do checkout ainda não são cobertos. Também não há suítes específicas de acessibilidade, desempenho, segurança ou API. O uso de roles nos locators não equivale a uma auditoria de acessibilidade.
 
 <a id="relatorios-e-evidencias"></a>
 
@@ -261,7 +270,7 @@ A estrutura atual mantém os fluxos explícitos em uma suíte pequena. A extraç
 | --- | --- |
 | Relatório HTML | Gerado em `playwright-report/`; consulta local com `npx playwright show-report` |
 | Contextos de falha | Arquivos `error-context.md` encontrados nos artefatos locais de BUG-001 e INV-001; auxiliam a inspeção da página e da assertion |
-| Traces | `on-first-retry`; gerados na primeira repetição quando ela ocorre. Sem retries na execução local padrão, sua existência não é garantida |
+| Traces | Padrão `on-first-retry`; sem retries locais, sua existência não é garantida. A execução após o CT05 usou `--trace=retain-on-failure` e reteve quatro traces de falha |
 | Screenshots e vídeos | Não há captura automática explicitamente configurada nem evidências visuais versionadas |
 | Relatório do CI | Upload como `playwright-report`, quando o job não é cancelado, com retenção de 30 dias |
 
@@ -269,7 +278,7 @@ O [workflow e seu histórico](https://github.com/deborahmancilha/playwright-type
 
 `playwright-report/` e `test-results/` estão no [.gitignore](.gitignore). Os contextos locais apoiam a investigação, mas não ficam acessíveis a quem apenas navega pelo repositório no GitHub. Por isso, os registros acima referenciam os testes e descrevem as evidências disponíveis, sem criar links públicos para arquivos ignorados.
 
-O resultado atual de **13 aprovações e 5 falhas em 66,3 segundos** provém da execução completa de 13/12/2026 após a implementação do CT04. O relatório HTML registra 18 combinações, sem skips ou resultados classificados como flaky nessa execução, e os contextos locais documentam as cinco falhas. As execuções adicionais de investigação não estão incluídas nessa contagem. A ausência de classificação flaky em uma execução sem retries não comprova estabilidade entre execuções. Uma listagem de testes não comprova execução ou aprovação e pode regenerar o relatório HTML; preserve os artefatos de uma execução antes de novos comandos.
+O resultado atual de **17 aprovações e 4 falhas em 82,7 segundos** provém da execução completa de 13/12/2026 após a implementação do CT05, com `npx playwright test --trace=retain-on-failure`. O relatório HTML registra 21 combinações, sem skips ou resultados classificados como flaky nessa execução. Os contextos e quatro traces locais documentam as falhas de BUG-001 e INV-001. O parâmetro de trace foi aplicado somente nessa execução; a configuração padrão não foi alterada. As execuções adicionais de investigação não estão incluídas nessa contagem. A ausência de classificação flaky em uma execução sem retries não comprova estabilidade entre execuções. Uma listagem de testes não comprova execução ou aprovação e pode regenerar o relatório HTML; preserve os artefatos de uma execução antes de novos comandos.
 
 ## Instalação e configuração
 
@@ -302,19 +311,20 @@ A URL base está em [playwright.config.ts](playwright.config.ts). A suíte acess
 | Filtro por categoria | `npx playwright test tests/filtro-categoria.spec.ts` |
 | Detalhes de produto | `npx playwright test tests/detalhes-produto.spec.ts` |
 | Adicionar ao carrinho | `npx playwright test tests/adicionar-carrinho.spec.ts` |
+| Conferir produto, quantidade e valores | `npx playwright test tests/validar-carrinho.spec.ts` |
 | Navegador visível | `npx playwright test --project=chromium --headed` |
 | Interface interativa | `npx playwright test --ui` |
 | Inventário sem executar os testes | `npx playwright test --list` |
 | Checagem de tipos | `npx tsc --noEmit` |
 | Abrir relatório local | `npx playwright show-report` |
 
-Os nomes de projetos disponíveis são `chromium`, `firefox` e `webkit`. Os comandos são invocados diretamente pela CLI; não há scripts npm definidos. A checagem de tipos com `npx tsc --noEmit` foi aprovada após a implementação do CT04.
+Os nomes de projetos disponíveis são `chromium`, `firefox` e `webkit`. Os comandos são invocados diretamente pela CLI; não há scripts npm definidos. A checagem de tipos com `npx tsc --noEmit` foi aprovada após a implementação do CT05.
 
 ### Integração contínua
 
 O [workflow Playwright Tests](.github/workflows/playwright.yml) roda em pushes e pull requests para `main` e `master`, em `ubuntu-latest`. Ele prepara Node.js LTS, executa `npm ci`, instala navegadores e dependências de sistema e roda `npx playwright test`.
 
-No CI há um worker e até dois retries por teste com falha. Localmente há zero retries e o número de workers usa o padrão do runner. `fullyParallel` está habilitado e `forbidOnly` impede `test.only` no CI. Os 18 pares de teste e navegador podem gerar mais tentativas no CI devido aos retries. O upload do relatório usa `if: !cancelled()` e retenção de 30 dias.
+No CI há um worker e até dois retries por teste com falha. Localmente há zero retries e o número de workers usa o padrão do runner. `fullyParallel` está habilitado e `forbidOnly` impede `test.only` no CI. Os 21 pares de teste e navegador podem gerar mais tentativas no CI devido aos retries. O upload do relatório usa `if: !cancelled()` e retenção de 30 dias.
 
 ## Estrutura de diretórios
 
@@ -326,7 +336,8 @@ playwright-typescript-e2e-toolshop/
 │   ├── adicionar-carrinho.spec.ts     # CT04: inclusão e presença no carrinho
 │   ├── busca-produto.spec.ts         # CT01: três conjuntos de dados
 │   ├── detalhes-produto.spec.ts      # CT03: card e página de detalhes
-│   └── filtro-categoria.spec.ts      # CT02: categoria Hammer
+│   ├── filtro-categoria.spec.ts      # CT02: categoria Hammer
+│   └── validar-carrinho.spec.ts      # CT05: quantidade e valores no carrinho
 ├── .gitignore                       # Exclusões de artefatos e dados locais
 ├── package.json                     # Dependências do projeto
 ├── package-lock.json                # Versões para instalação reproduzível
@@ -339,7 +350,7 @@ playwright-typescript-e2e-toolshop/
 
 1. Investigar o contrato de busca do BUG-001, a compatibilidade do AVIF da INV-001 e novas ocorrências de INV-002 e INV-003, preservando os critérios de aceitação dos testes.
 2. Disponibilizar evidências persistentes e associar os registros a issues, com severidade e prioridade triadas separadamente.
-3. Implementar CT05, incluindo validação de quantidade, preço unitário e total no carrinho.
+3. Ampliar os testes do carrinho para alteração de quantidade, múltiplos produtos e persistência após recarga.
 4. Evoluir para cadastro, login e checkout, com preparação de dados e validações UI + API quando o escopo exigir.
 5. Avaliar abstrações compartilhadas e fixação da versão de Node no CI conforme a suíte crescer.
 
