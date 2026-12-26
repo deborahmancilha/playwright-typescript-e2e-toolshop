@@ -57,7 +57,7 @@ No CI há um worker e até dois retries por teste com falha. Localmente há zero
 | Relatório HTML | Gerado em `playwright-report/`; consulta local com `npx playwright show-report` |
 | Contextos de falha | Arquivos `error-context.md` encontrados nos artefatos locais de BUG-001 e INV-001; auxiliam a inspeção da página e da assertion |
 | Traces | Padrão `on-first-retry`; sem retries locais, sua existência não é garantida. A execução após o CT05 usou `--trace=retain-on-failure` e reteve quatro traces de falha |
-| Screenshots e vídeos | Na configuração base da main, não há captura automática explicitamente configurada nem evidências visuais versionadas; a branch de estudo adiciona captura diagnóstica opcional descrita na [INV-001](investigacoes/inv-001-imagem-webkit.md) |
+| Screenshots e vídeos | Na configuração base da main, não há captura automática explicitamente configurada. Dois PNGs originais do experimento estão em `docs/evidencias/inv-001/`, exibidos na [INV-001](investigacoes/inv-001-imagem-webkit.md); a captura diagnóstica opcional pertence à branch de estudo. Não há vídeos versionados |
 | Relatório do CI | Upload como `playwright-report`, quando o job não é cancelado, com retenção de 30 dias |
 
 O [workflow e seu histórico](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml) permitem consultar runs e baixar o relatório quando houver artefato disponível. Nenhum run específico foi vinculado como prova dos resultados locais. A geração do HTML não publica um site de relatório.
