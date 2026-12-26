@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../scripts/image-diagnostics';
 
 test('deve exibir os detalhes do produto selecionado na listagem', async ({ page }) => {
   await page.goto('/');

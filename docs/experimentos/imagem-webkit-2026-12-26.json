@@ -1,0 +1,392 @@
+[
+  {
+    "source": "1.64.1-webkit.json",
+    "startedAt": "2026-12-26T02:28:29.890Z",
+    "playwright": "1.64.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 1,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.64.1-webkit.json",
+    "startedAt": "2026-12-26T02:28:43.223Z",
+    "playwright": "1.64.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 2,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.64.1-webkit.json",
+    "startedAt": "2026-12-26T02:28:51.941Z",
+    "playwright": "1.64.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 3,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.64.1-chromium.json",
+    "startedAt": "2026-12-26T02:29:09.631Z",
+    "playwright": "1.64.1",
+    "project": "chromium",
+    "browser": "156.0.8078.4",
+    "attempt": 1,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 554.175048828125,
+      "height": 374.0757141113281,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  },
+  {
+    "source": "1.64.1-chromium.json",
+    "startedAt": "2026-12-26T02:29:18.435Z",
+    "playwright": "1.64.1",
+    "project": "chromium",
+    "browser": "156.0.8078.4",
+    "attempt": 2,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 553.33349609375,
+      "height": 373.5076904296875,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  },
+  {
+    "source": "1.64.1-chromium.json",
+    "startedAt": "2026-12-26T02:29:23.033Z",
+    "playwright": "1.64.1",
+    "project": "chromium",
+    "browser": "156.0.8078.4",
+    "attempt": 3,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 555.05810546875,
+      "height": 374.6717529296875,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  },
+  {
+    "source": "1.66.1-webkit.json",
+    "startedAt": "2026-12-26T02:30:21.611Z",
+    "playwright": "1.66.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 1,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.66.1-webkit.json",
+    "startedAt": "2026-12-26T02:30:32.875Z",
+    "playwright": "1.66.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 2,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.66.1-webkit.json",
+    "startedAt": "2026-12-26T02:30:41.794Z",
+    "playwright": "1.66.1",
+    "project": "webkit",
+    "browser": "27.2",
+    "attempt": 3,
+    "status": "failed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 0,
+      "naturalHeight": 0,
+      "width": 138,
+      "height": 25,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      },
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": [
+      "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate"
+    ]
+  },
+  {
+    "source": "1.66.1-chromium.json",
+    "startedAt": "2026-12-26T02:30:59.606Z",
+    "playwright": "1.66.1",
+    "project": "chromium",
+    "browser": "161.0.8219.4",
+    "attempt": 1,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 552.155029296875,
+      "height": 372.7121276855469,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  },
+  {
+    "source": "1.66.1-chromium.json",
+    "startedAt": "2026-12-26T02:31:04.288Z",
+    "playwright": "1.66.1",
+    "project": "chromium",
+    "browser": "161.0.8219.4",
+    "attempt": 2,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 552.15478515625,
+      "height": 372.7119445800781,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  },
+  {
+    "source": "1.66.1-chromium.json",
+    "startedAt": "2026-12-26T02:31:08.629Z",
+    "playwright": "1.66.1",
+    "project": "chromium",
+    "browser": "161.0.8219.4",
+    "attempt": 3,
+    "status": "passed",
+    "image": {
+      "alt": "Combination Pliers",
+      "src": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+      "complete": true,
+      "naturalWidth": 640,
+      "naturalHeight": 432,
+      "width": 552.53662109375,
+      "height": 372.9697265625,
+      "visibility": "visible",
+      "display": "inline"
+    },
+    "imageResponses": [
+      {
+        "url": "https://practicesoftwaretesting.com/assets/img/products/pliers01.avif",
+        "status": 200,
+        "contentType": "image/avif"
+      }
+    ],
+    "requestFailures": [],
+    "errors": []
+  }
+]
