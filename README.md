@@ -16,9 +16,10 @@ Automação da descoberta de produtos e do carrinho do [Toolshop](https://practi
 | --- | --- |
 | Inventário na revisão documental de 26/12/2026 | **7 testes em 5 specs**, CT01–CT05 implementados; **3 navegadores**, 21 combinações por suíte antes de retries. Fontes: [tests/](tests/) e [configuração](playwright.config.ts) |
 | Suíte completa de 13/12/2026 | **17 aprovações / 4 falhas**, em 82,7 s; CT04 e CT05 aprovados nos três navegadores. [Histórico e limites da evidência local](docs/historico-execucoes.md) |
+| CT04 isolado em 26/12/2026 UTC | **4 aprovações em 4 tentativas**: duas no Firefox e duas no WebKit; INV-002 e INV-003 não reproduzidas. [Execuções e evidências](docs/historico-execucoes.md#novas-verificações-do-ct04--26122026-utc) |
 | Experimento de 26/12/2026 UTC | **WebKit: 6 falhas em 6 tentativas; Chromium: 6 aprovações em 6**. [Investigação e JSON versionado](docs/investigacoes/inv-001-imagem-webkit.md) |
 
-Implementação não equivale a aprovação: há **1 bug aberto e 3 ocorrências em investigação**. Não há medição de cobertura de código ou percentual de regras de negócio. Os resultados são históricos; o [workflow e suas execuções](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml) podem refletir outro estado.
+Implementação não equivale a aprovação: há **1 bug aberto (BUG-001), 1 ocorrência em investigação ativa (INV-001) e 2 em monitoramento (INV-002 e INV-003)**. Não há medição de cobertura de código ou percentual de regras de negócio. Os resultados são históricos; o [workflow e suas execuções](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml) podem refletir outro estado.
 
 ## Destaques técnicos
 
@@ -34,7 +35,7 @@ Implementação não equivale a aprovação: há **1 bug aberto e 3 ocorrências
 | [CT01 — Busca](tests/busca-produto.spec.ts) | Três termos; produto nos resultados e detalhes | Nome completo falha nos três navegadores (BUG-001) |
 | [CT02 — Categoria](tests/filtro-categoria.spec.ts) | Hammer marcada; martelos presentes e outra categoria ausente | Aprovado nos três navegadores |
 | [CT03 — Detalhes](tests/detalhes-produto.spec.ts) | URL, nome, preço, imagem carregada e botão de inclusão | Aprovado em Chromium/Firefox; falha de imagem no WebKit |
-| [CT04 — Inclusão](tests/adicionar-carrinho.spec.ts) | Uma unidade; mensagem, contador e produto no carrinho | Aprovado nos três; ocorrências anteriores permanecem abertas |
+| [CT04 — Inclusão](tests/adicionar-carrinho.spec.ts) | Uma unidade; mensagem, contador e produto no carrinho | Aprovado nos três; INV-002 e INV-003 atualmente em monitoramento |
 | [CT05 — Conferência](tests/validar-carrinho.spec.ts) | Três unidades; produto, quantidade, preço, subtotal e total | Aprovado nos três navegadores |
 
 [Critérios completos, estratégia e limitações](docs/arquitetura.md#cobertura-detalhada). Cadastro, login, checkout e suítes dedicadas de API, acessibilidade, desempenho e segurança ainda não são cobertos.
@@ -44,9 +45,11 @@ Implementação não equivale a aprovação: há **1 bug aberto e 3 ocorrências
 | Registro | Achado | Status documentado |
 | --- | --- | --- |
 | [BUG-001](docs/investigacoes/bug-001-busca.md) | Busca pelo nome completo não encontra produto existente | Aberto; causa interna não identificada |
-| [INV-001](docs/investigacoes/inv-001-imagem-webkit.md) | Imagem AVIF não carrega no WebKit | Em investigação; reproduzida no experimento |
-| [INV-002](docs/investigacoes/inv-002-carrinho.md) | Produto não localizado no carrinho no Firefox | Em investigação; não reproduzida nas verificações seguintes |
-| [INV-003](docs/investigacoes/inv-003-produto-invalido.md) | Inclusão rejeitada como produto inválido no WebKit | Em investigação; execução isolada posterior aprovada |
+| [INV-001](docs/investigacoes/inv-001-imagem-webkit.md) | Imagem AVIF não carrega no WebKit | Em investigação ativa; reproduzida no experimento |
+| [INV-002](docs/investigacoes/inv-002-carrinho.md) | Produto não localizado no carrinho no Firefox | Não reproduzida nas verificações posteriores \| Em monitoramento |
+| [INV-003](docs/investigacoes/inv-003-produto-invalido.md) | Inclusão rejeitada como produto inválido no WebKit | Não reproduzida nas verificações posteriores \| Em monitoramento |
+
+O CT04 permanece ativo na suíte de regressão. A investigação de INV-002 ou INV-003 deverá ser reaberta se a ocorrência voltar a ser reproduzida; nenhuma causa raiz ou correção específica foi confirmada.
 
 Severidade e prioridade não classificadas; identificadores locais, sem issues externas vinculadas. Aprovações posteriores não demonstram resolução nem estabelecem relação causal entre INV-002 e INV-003.
 

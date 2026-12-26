@@ -1,0 +1,75 @@
+{
+  "scope": "CT04 isolado; novas verificações relacionadas a INV-002 e INV-003, sem reprodução das falhas históricas",
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "node": "22.20.0",
+    "playwright": "1.64.1"
+  },
+  "execution": {
+    "workers": 1,
+    "retries": 0,
+    "headless": true,
+    "trace": "on",
+    "screenshotSecondRun": "on",
+    "testFile": "tests/adicionar-carrinho.spec.ts",
+    "trackedTestsAndConfigUnchanged": true
+  },
+  "results": [
+    {
+      "run": "trace",
+      "sourceReport": "test-results/ct04-reexecucao-2026-12-26.json",
+      "playwright": "1.64.1",
+      "project": "firefox",
+      "startedAt": "2026-12-26T03:05:32.796Z",
+      "status": "passed",
+      "durationMs": 10950,
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "run": "trace",
+      "sourceReport": "test-results/ct04-reexecucao-2026-12-26.json",
+      "playwright": "1.64.1",
+      "project": "webkit",
+      "startedAt": "2026-12-26T03:05:46.095Z",
+      "status": "passed",
+      "durationMs": 7025,
+      "retry": 0,
+      "errors": []
+    },
+    {
+      "run": "capturas",
+      "sourceReport": "test-results/ct04-capturas-2026-12-26.json",
+      "playwright": "1.64.1",
+      "project": "firefox",
+      "startedAt": "2026-12-26T03:06:24.132Z",
+      "status": "passed",
+      "durationMs": 7607,
+      "retry": 0,
+      "errors": [],
+      "screenshot": {
+        "path": "docs/evidencias/inv-002/firefox-ct04-reexecucao-2026-12-26.png",
+        "sha256": "58cf9fcbf6d35bc68455248815922a34331b827869a4d69e7951ebe1ba207b83",
+        "sourceAttachment": "screenshot",
+        "sourceFile": "test-finished-1.png"
+      }
+    },
+    {
+      "run": "capturas",
+      "sourceReport": "test-results/ct04-capturas-2026-12-26.json",
+      "playwright": "1.64.1",
+      "project": "webkit",
+      "startedAt": "2026-12-26T03:06:33.825Z",
+      "status": "passed",
+      "durationMs": 5608,
+      "retry": 0,
+      "errors": [],
+      "screenshot": {
+        "path": "docs/evidencias/inv-003/webkit-ct04-reexecucao-2026-12-26.png",
+        "sha256": "ca9890e71515a5878991328765d1acf4924f69dba655a0bd9eec678e846b72de",
+        "sourceAttachment": "screenshot",
+        "sourceFile": "test-finished-1.png"
+      }
+    }
+  ]
+}

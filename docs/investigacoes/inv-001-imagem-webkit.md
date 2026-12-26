@@ -4,7 +4,7 @@
 
 - **Identificador e data:** INV-001, identificada em 13/12/2026.
 - **Funcionalidade:** detalhes de produto, CT03.
-- **Status:** em investigação. A causa ainda não foi atribuída à aplicação.
+- **Status:** em investigação ativa. A causa ainda não foi atribuída à aplicação.
 - **Severidade / prioridade:** não classificadas.
 - **Pré-condição:** executar o projeto WebKit configurado, com Combination Pliers disponível na listagem inicial.
 

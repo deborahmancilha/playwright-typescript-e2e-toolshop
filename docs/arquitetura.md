@@ -66,7 +66,7 @@ A estrutura atual mantém os fluxos explícitos em uma suíte pequena. A extraç
 | CT01 | [Buscar produto](../tests/busca-produto.spec.ts) | Termos `Cutters`, `Claw Hammer with Shock Reduction Grip` e `Combination Pliers`; nome nos resultados e nos detalhes | Implementado; BUG-001 aberto para o nome completo nos três navegadores |
 | CT02 | [Filtrar por categoria](../tests/filtro-categoria.spec.ts) | Hammer marcada; Claw Hammer e Sledgehammer presentes; Combination Pliers ausente; listagem não vazia e nomes contendo “hammer” | Aprovado nos três navegadores no registro de 13/12/2026 |
 | CT03 | [Abrir detalhes](../tests/detalhes-produto.spec.ts) | Combination Pliers pela listagem; URL, nome e preço correspondentes ao card; imagem visível e carregada; botão Add to cart visível | Aprovado em Chromium e Firefox; INV-001 no WebKit |
-| CT04 | [Adicionar produto ao carrinho](../tests/adicionar-carrinho.spec.ts) | Combination Pliers pela listagem; quantidade inicial 1; carrinho inicialmente ausente; mensagem de sucesso, contador 1 e produto presente no carrinho | Aprovado nos três navegadores na execução após o CT05; INV-002 e INV-003 permanecem em investigação |
+| CT04 | [Adicionar produto ao carrinho](../tests/adicionar-carrinho.spec.ts) | Combination Pliers pela listagem; quantidade inicial 1; carrinho inicialmente ausente; mensagem de sucesso, contador 1 e produto presente no carrinho | Aprovado nos três navegadores na execução após o CT05; INV-002 e INV-003 atualmente em monitoramento após as verificações isoladas de 26/12/2026 |
 | CT05 | [Conferir carrinho](../tests/validar-carrinho.spec.ts) | Combination Pliers com 3 unidades; produto, quantidade, preço unitário, subtotal e total do carrinho calculados a partir do card | Aprovado nos três navegadores, na execução isolada e na suíte completa de 13/12/2026 |
 
 O CT04 inicia sem sessão compartilhada, seleciona Combination Pliers na listagem, confirma a quantidade inicial 1 nos detalhes e adiciona uma unidade. Em seguida, verifica a mensagem de sucesso e o contador e abre o carrinho para exigir exatamente o produto esperado. A conferência de quantidade e valores na linha do carrinho pertence ao CT05.
@@ -74,6 +74,8 @@ O CT04 inicia sem sessão compartilhada, seleciona Combination Pliers na listage
 **CT05:** adiciona 3 unidades de Combination Pliers em um contexto novo, sem depender do CT04. O preço esperado é capturado no card e conferido nos detalhes. O subtotal é calculado com multiplicação em centavos inteiros e comparado com o subtotal da linha e o total do carrinho; também são verificados o produto único, a quantidade e o preço unitário da linha. Não há preço ou identificador de produto fixado no teste.
 
 **Limites da validação:** o CT02 infere a categoria pela nomenclatura dos produtos exibidos, sem consultar a categoria de cada item. O CT03 valida a consistência do preço entre páginas, sem verificar uma fonte comercial independente. O CT05 verifica consistência com o preço do catálogo para um único produto, sem fonte comercial independente, descontos ou frete. Verificar o botão Add to cart no CT03 não comprova a adição ao carrinho. No WebKit, a falha da imagem interrompe o CT03 antes da assertion do botão.
+
+O CT04 permanece ativo na suíte de regressão. Nas [verificações isoladas de 26/12/2026](historico-execucoes.md#novas-verificações-do-ct04--26122026-utc), houve quatro aprovações em quatro tentativas (duas por navegador). INV-002 e INV-003 estão fora da investigação ativa, sem causa raiz ou correção confirmada; a investigação deverá ser reaberta caso alguma volte a ser reproduzida. Esse resultado não altera o registro da suíte completa de 13/12/2026.
 
 ## Tratamento das falhas conhecidas
 
@@ -105,7 +107,7 @@ playwright-typescript-e2e-toolshop/
 
 ## Próximas evoluções
 
-1. Investigar o contrato de busca do BUG-001, a compatibilidade do AVIF da INV-001 e novas ocorrências de INV-002 e INV-003, preservando os critérios de aceitação dos testes.
+1. Investigar o contrato de busca do BUG-001 e a compatibilidade do AVIF da INV-001; monitorar INV-002 e INV-003 pelo CT04 e reabrir a investigação se voltarem a ser reproduzidas, preservando os critérios de aceitação dos testes.
 2. Disponibilizar evidências persistentes e associar os registros a issues, com severidade e prioridade triadas separadamente.
 3. Ampliar os testes do carrinho para alteração de quantidade, múltiplos produtos e persistência após recarga.
 4. Evoluir para cadastro, login e checkout, com preparação de dados e validações UI + API quando o escopo exigir.

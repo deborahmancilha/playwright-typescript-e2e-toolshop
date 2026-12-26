@@ -29,3 +29,16 @@ npx playwright test tests/busca-produto.spec.ts --grep "ao pesquisar por Claw Ha
 ```
 
 A classificação considera o produto existente, o comportamento observado na UI e a investigação da resposta. A causa interna da busca não foi identificada; uma especificação formal de correspondência de termos não está versionada.
+
+## Evidência visual preservada — 13/12/2026
+
+[![Busca no Chromium pelo nome completo de Claw Hammer with Shock Reduction Grip, com zero produtos encontrados](../evidencias/bug-001/chromium-busca-nome-completo.jpeg)](../evidencias/bug-001/chromium-busca-nome-completo.jpeg)
+
+A captura mostra o termo completo no título da busca e as mensagens `0 products found` e `There are no products found.`. Foi extraída, sem edição, do último frame de screencast disponível no trace local do Chromium: `test-results/busca-produto-deve-exibir--6d9e6-r-with-Shock-Reduction-Grip-chromium/trace.zip`.
+
+- **Frame:** `screencast/page@452367ff8abc13b948355bf779eb7e25-1797194244291.jpeg`, referenciado em `1-trace.trace`.
+- **Horário do frame:** `2026-12-13T20:37:24.274Z`, conforme `frameSwapWallTime` do trace.
+- **Arquivo original:** JPEG de 800 × 450 pixels. O evento do trace informa viewport de 1280 × 720; o screencast é uma representação reduzida, não uma captura PNG do anexo `final-page` usado na INV-001.
+- **Contexto da falha:** [cópia integral de `error-context.md`](../evidencias/bug-001/chromium-error-context.md), do mesmo diretório, com o timeout de 5 segundos e o snapshot textual da página.
+
+A imagem e o contexto foram adicionados à documentação; o trace completo permanece local. A captura comprova o estado visual dessa execução no Chromium, mas não comprova sozinha a presença anterior do produto nem a resposta HTTP. A comparação de termos e a inspeção de rede de 10/12 continuam descritas no registro, sem payload original versionado. Não foi executada uma nova reprodução para gerar esta evidência.
