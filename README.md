@@ -1,5 +1,9 @@
 # Toolshop | Testes E2E com Playwright e TypeScript
 
+[![Playwright 1.64.1](https://img.shields.io/badge/Playwright-1.64.1-2EAD33)](package-lock.json)
+[![TypeScript 7.0.2](https://img.shields.io/badge/TypeScript-7.0.2-3178C6)](tsconfig.json)
+[![GitHub Actions](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/deborahmancilha/playwright-typescript-e2e-toolshop/actions/workflows/playwright.yml)
+
 Automação da descoberta de produtos e do carrinho do [Toolshop](https://practicesoftwaretesting.com/), aplicação demonstrativa de comércio eletrônico. Portfólio de QA e Engenharia de Qualidade de **[Deborah Mancilha](https://github.com/deborahmancilha)**, com critérios verificáveis, investigação de falhas e limites de cobertura explícitos.
 
 **Stack:** Playwright Test 1.64.1 · TypeScript 7.0.2 (estrito) · Node.js/npm · GitHub Actions. Versões registradas no [lockfile](package-lock.json); [ambiente e arquitetura](docs/arquitetura.md).
